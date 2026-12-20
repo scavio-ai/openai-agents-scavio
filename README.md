@@ -1,10 +1,10 @@
 # openai-agents-scavio
 
-[Scavio](https://scavio.dev) real-time search tools for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) — **194 tools across 31 platforms, a URL reader and website map / crawl / batch**, with one API key.
+[Scavio](https://scavio.dev) real-time search tools for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) — **every Scavio endpoint (2,400+ on 337 platforms) through three agent tools or per-platform tools, plus 201 hand-written tools across 33 platforms, a URL reader and website map / crawl / batch**, with one API key.
 
 Google, YouTube, Amazon, Walmart, eBay, Target, Home Depot, Reddit, X, TikTok, TikTok Shop, Instagram, Threads, LinkedIn, Kuaishou, Zillow, Redfin, Booking.com, Airbnb, Tripadvisor, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Google Ads Transparency and the Meta Ad Library — plus `scavio_extract`, which reads any URL as HTML, Markdown or plain text, and five opt-in website tools that map a site's URLs, crawl a whole site, or extract a list of pages in one job.
 
-Nothing is held back for the MCP server any more: every live Scavio endpoint is a tool in this package.
+Nothing is held back for the MCP server: every live Scavio endpoint is reachable from this package, through `get_scavio_agent_tools()` or `get_scavio_platform_tools()`.
 
 ## Install
 
