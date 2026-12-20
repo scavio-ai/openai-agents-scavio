@@ -611,7 +611,7 @@ wheels = [
 
 [[package]]
 name = "openai-agents-scavio"
-version = "0.6.3"
+version = "0.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "openai-agents" },
@@ -627,7 +627,7 @@ test = [
 requires-dist = [
     { name = "openai-agents", specifier = ">=0.17" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=7.0" },
-    { name = "scavio", specifier = ">=0.23.0" },
+    { name = "scavio", specifier = ">=0.133.0" },
 ]
 provides-extras = ["test"]
 
@@ -1177,15 +1177,15 @@ wheels = [
 
 [[package]]
 name = "scavio"
-version = "0.23.0"
+version = "0.133.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/80/44/7d833545b605c330cda75fa52626671cb4ee0168adc48df3404726f54525/scavio-0.23.0.tar.gz", hash = "sha256:18b56aa1e549c921aeca4f068bb9bc3466383acaa01697bc34b790522d562236", size = 235464, upload-time = "2026-10-11T23:06:52.412Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/60/42/27a4fa7326d56f4ebfa59d219f590435689da16ede16c7eb43f868e6493d/scavio-0.133.0.tar.gz", hash = "sha256:75b7ba57bc867c7ce8268ee11d1132de963786594e4527de0a2a8c654f8cbf38", size = 4461373, upload-time = "2026-12-20T20:40:10.12Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/28/52/3004fa5dbfa83fd393f11627d2f2f9c983a2b28bb108906e815d96f8e71c/scavio-0.23.0-py3-none-any.whl", hash = "sha256:894002aa7b4798f335127b6ad93cb0ed2b6cbbc60f3078557fda0ed539e49f00", size = 198991, upload-time = "2026-10-11T23:06:50.87Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/5f/ae929acbe9f6d1cd0be445074559cc8e7c58b16543f7f7aaeba9455bc3a9/scavio-0.133.0-py3-none-any.whl", hash = "sha256:b3f8abe97547f1872ed3e4be39551601d55052fe22d4c7bda7e2164f5335fc3e", size = 3704575, upload-time = "2026-12-20T20:40:07.19Z" },
 ]
 
 [[package]]

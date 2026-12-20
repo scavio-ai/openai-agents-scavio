@@ -76,6 +76,25 @@ Pass `all=True` to register every tool regardless of the individual flags.
 | `enable_indeed` | 4 | `enable_extract` | 1 |
 | `enable_crawl` (opt-in) | 5 | | |
 
+## Every endpoint: agent tools and platform tools
+
+`get_scavio_tools()` registers hand-written tools for 33 platforms. Two more functions reach every Scavio endpoint (2,400+ on 337 platforms), from the tool list bundled with the `scavio` package:
+
+```python
+from agents import Agent, Runner
+from openai_agents_scavio import get_scavio_agent_tools, get_scavio_platform_tools
+
+# Three tools that reach all of them: search_tools, get_tool_details, call_tool.
+# The agent searches for the right endpoint, reads its inputs and calls it.
+agent = Agent(name="Research", instructions="Use Scavio for live web data.", tools=get_scavio_agent_tools())
+print(Runner.run_sync(agent, "What is Costco charging for regular gas near 98052?").final_output)
+
+# Or every endpoint of a few platforms as its own tool: scavio_costco_gas, scavio_walmart_reviews, ...
+agent = Agent(name="Retail", tools=get_scavio_platform_tools(["costco", "walmart"]))
+```
+
+Searching and reading a tool's details are free; calling a tool bills that endpoint's credits, stated in its description. An input the API refuses comes back with the tool's schema and is not charged. Keep platform lists short: each tool's definition is sent to the model on every turn, which is what the three agent tools avoid.
+
 ## Tools
 
 Each tool is named `scavio_<platform>_<action>` (`scavio_google_search`,

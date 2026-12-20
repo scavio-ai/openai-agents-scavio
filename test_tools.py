@@ -9,7 +9,7 @@ from agents.tool_context import ToolContext
 import openai_agents_scavio.tools as tools_mod
 from openai_agents_scavio import get_scavio_tools
 
-TOTAL_TOOLS = 194
+TOTAL_TOOLS = 201
 
 # Tool counts per enable_* flag. The sum is the whole surface, so a platform added
 # without a count here (or a count left stale) fails test_all_tools_register.
@@ -29,6 +29,9 @@ PLATFORM_COUNTS = {
     "ebay": 3,
     "target": 5,
     "home_depot": 3,
+    "heb": 3,
+    "kroger": 2,
+    "decathlon": 2,
     "zillow": 3,
     "booking": 3,
     "tripadvisor": 4,
