@@ -488,8 +488,7 @@ def get_scavio_tools(
     # pages cannot be fetched at all). device, delivery_zip and store_id were
     # retired - sending them is not an error, the response just carries a
     # warnings[] array saying they were ignored. offers returns the BUY-BOX
-    # seller only, and seller_products is the ~40 server-rendered items with no
-    # page param at all.
+    # seller only, and seller_products pages 40 items at a time (page).
     if all or enable_walmart:
         @function_tool
         def scavio_walmart_search(query: str, domain: Optional[Literal["com", "ca", "com.mx"]] = None, page: Optional[int] = None, sort_by: Optional[Literal["best_match", "price_low", "price_high", "best_seller", "rating_high", "new"]] = None, min_price: Optional[float] = None, max_price: Optional[float] = None, fulfillment_speed: Optional[Literal["today", "tomorrow"]] = None, fulfillment_type: Optional[Literal["in_store"]] = None) -> dict:
@@ -568,13 +567,14 @@ def get_scavio_tools(
             return _run(lambda: client.walmart.seller(**{k: v for k, v in _p.items() if v is not None}))
         tools.append(scavio_walmart_seller)
         @function_tool
-        def scavio_walmart_seller_products(seller_id: str) -> dict:
-            """A marketplace seller's catalog. Roughly the first 40 items are server-rendered and returned; total_count reports the seller's real catalog size. There is no pagination - the rest of the catalog is not reachable. Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no domain, so it is always 1.
+        def scavio_walmart_seller_products(seller_id: str, page: Optional[int] = None) -> dict:
+            """A marketplace seller's catalog, 40 items a page. Send page to walk the rest; the response carries page, total_pages, has_next_page and total_count. Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no domain, so it is always 1.
 
             Args:
                 seller_id: Numeric Walmart catalog seller id, as returned in `seller_catalog_id` on a product, search or offers response (e.g. '101480084'). The GUID `seller_id` 404s.
+                page: Catalog page, 1-based, 40 items a page (default 1). Keep going while has_next_page is true.
             """
-            _p = {"seller_id": seller_id}
+            _p = {"seller_id": seller_id, "page": page}
             return _run(lambda: client.walmart.seller_products(**{k: v for k, v in _p.items() if v is not None}))
         tools.append(scavio_walmart_seller_products)
 

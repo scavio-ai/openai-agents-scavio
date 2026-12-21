@@ -246,8 +246,8 @@ def test_walmart_retired_params_are_gone(monkeypatch):
     assert "page" in search
     # product is US-only; walmart.ca product pages cannot be fetched at all.
     assert set(_props(tools["scavio_walmart_product"])) == {"product_id"}
-    # seller-products is ~40 server-rendered items: no page param exists.
-    assert "page" not in _props(tools["scavio_walmart_seller_products"])
+    # seller-products pages 40 items at a time.
+    assert "page" in _props(tools["scavio_walmart_seller_products"])
 
 
 def test_body_priced_surfaces_never_claim_a_flat_cost(monkeypatch):
